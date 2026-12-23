@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrintX — The Ultimate Print Manager</title>
+  <meta name="description"
+    content="PrintX is the future of cyber cafe and print shop management. Automatic print detection, accurate billing, and real-time monitoring — all in one tool.">
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Geist+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/three@0.155.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="loader-center">
+      <div class="logo" id="loader-logo">
+        <img src="../Wlogo.png" alt="PrintX Logo">
+      </div>
+      <div class="preloader-counter">
+        <span id="loader-count">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSITION SLIDE OVERLAY (cinematic wipe) -->
+  <div class="transition-slide" id="transition-slide"></div>
+
+
+  <!-- ==========================================
+       SECTIONS OVERLAY
+       Hidden by default. Revealed on nav click.
+  =========================================== -->
+  <div id="sections-overlay" aria-hidden="true">
+
+
+    <!-- Scrollable content inside overlay -->
+    <div class="overlay-scroll" id="overlay-scroll">
+      <div class="lenis-scroll-content">
+
+        <!-- WHAT WE DO -->
+        <section class="section dark-section" id="what-we-do">
+          <div class="container">
+            <h2 class="section-title overlay-reveal">What We Do.</h2>
+
+            <!-- 2×2 Feature cards grid -->
+            <div class="features-grid features-grid-2col">
+
+              <div class="feature-card overlay-reveal">
+                <div class="feature-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                    </path>
+                  </svg>
+                </div>
+                <h3>Automatic Detection</h3>
+                <p>Monitors installed printers in real-time, instantly logging every job the second it leaves the
+                  spooler.</p>
+              </div>
+
+              <div class="feature-card overlay-reveal">
+                <div class="feature-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z">
+                    </path>
+                  </svg>
+                </div>
+                <h3>Accurate Billing</h3>
+                <p>Flawlessly detects B&amp;W vs Color prints and multiplies by the exact page count for automated,
+                  precise pricing.</p>
+              </div>
+
+              <div class="feature-card overlay-reveal">
+                <div class="feature-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                  </svg>
+                </div>
+                <h3>Service Management</h3>
+                <p>Easily log additional services like lamination, scanning, and binding with flexible arithmetic
+                  inputs.</p>
+              </div>
+
+              <div class="feature-card overlay-reveal">
+                <div class="feature-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                    </path>
+                  </svg>
+                </div>
+                <h3>Insightful Reports</h3>
+                <p>Generate detailed daily, weekly, or monthly reports to track revenue trends and business performance.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- FEATURE HIGHLIGHTS -->
+        <section class="section" id="features">
+          <div class="container">
+            <h2 class="section-title overlay-reveal">The PrintX Advantage.</h2>
+
+            <div class="features-layout">
+              <div class="advantage-list">
+
+                <div class="advantage-item overlay-reveal">
+                  <span class="advantage-index">01</span>
+                  <div class="advantage-body">
+                    <h3 class="advantage-title">Admin &amp; Client Architecture</h3>
+                    <p class="advantage-desc">Run PrintX as a central server or connect multiple client PCs across your
+                      LAN. A single robust dashboard monitors every print station in your shop simultaneously.</p>
+                  </div>
+                </div>
+
+                <div class="advantage-item overlay-reveal">
+                  <span class="advantage-index">02</span>
+                  <div class="advantage-body">
+                    <h3 class="advantage-title">Centralized Control</h3>
+                    <p class="advantage-desc">Manage pricing, edit settings, and view reports for your entire business
+                      from one central admin interface — no need to touch individual computers.</p>
+                  </div>
+                </div>
+
+                <div class="advantage-item overlay-reveal">
+                  <span class="advantage-index">03</span>
+                  <div class="advantage-body">
+                    <h3 class="advantage-title">Real-Time Monitoring</h3>
+                    <p class="advantage-desc">Every print job hits the dashboard instantly. Visual indicators pulse when
+                      a job is actively printing and color-code cleanly upon completion.</p>
+                  </div>
+                </div>
+
+                <div class="advantage-item overlay-reveal">
+                  <span class="advantage-index">04</span>
+                  <div class="advantage-body">
+                    <h3 class="advantage-title">Minimalist Interface</h3>
+                    <p class="advantage-desc">A distraction-free UI built with speed in mind. Operators confirm services
+                      and view logs effortlessly — no complex menus, no friction.</p>
+                  </div>
+                </div>
+
+              </div><!-- /.advantage-list -->
+
+              <div class="features-image overlay-reveal">
+                <img src="../printXImages/Godzilla.png" alt="PrintX Godzilla Feature Image" />
+              </div>
+            </div><!-- /.features-layout -->
+
+          </div>
+        </section>
+
+        <!-- DOWNLOADS -->
+        <section class="section dark-section" id="downloads">
+          <div class="container">
+            <h2 class="section-title overlay-reveal">Downloads.</h2>
+            <p class="lead-text overlay-reveal" style="color: var(--text-muted); margin-bottom: 40px;">Get PrintX for
+              your system.</p>
+
+            <div class="downloads-grid">
+
+              <div class="download-card overlay-reveal">
+                <div class="download-os">
+                  <svg fill="currentColor" viewBox="0 0 24 24" width="32" height="32">
+                    <path
+                      d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
+                  </svg>
+                  <span>Windows 10 / 11</span>
+                </div>
+                <div class="download-content">
+                  <h3>Latest Stable Release</h3>
+                  <p>The recommended version for modern systems. Includes full architectural support and the latest
+                    optimizations.</p>
+                  <a href="#" class="cta-button primary-btn">Download PrintX.exe</a>
+                </div>
+              </div>
+
+              <div class="download-card overlay-reveal">
+                <div class="download-os">
+                  <svg fill="currentColor" viewBox="0 0 24 24" width="32" height="32">
+                    <path
+                      d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
+                  </svg>
+                  <span>Windows 7</span>
+                </div>
+                <div class="download-content">
+                  <h3>Legacy Support Release</h3>
+                  <p>Specially compiled for Windows 7 using Python 3.8. Maintained to ensure compatibility with older
+                    cyber cafe setups.</p>
+                  <a href="#" class="cta-button outline-btn">Download PrintX_Win7.exe</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- CAREERS -->
+        <section class="section" id="careers">
+          <div class="container careers-container">
+            <h2 class="section-title overlay-reveal">Careers.</h2>
+            <div class="careers-content">
+              <p class="lead-text overlay-reveal">We are hiring.</p>
+              <p class="body-text overlay-reveal">
+                At PrintX, we're a small, dynamic team building software that impacts thousands of everyday business
+                transactions. If you're passionate about elegant code, robust systems, and shaping tools that people
+                rely
+                on, we want to hear from you.
+              </p>
+              <a href="#contact" class="cta-button overlay-reveal">View Open Positions</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT / FOOTER -->
+        <footer class="footer" id="contact">
+          <div class="container footer-container">
+
+            <div class="footer-left overlay-reveal">
+              <h2 class="section-title">Get in touch.</h2>
+              <p class="body-text">Have a question or want to learn more about PrintX? Reach out to our team.</p>
+              <a href="mailto:hello@printx.com" class="email-link">hello@printx.com</a>
+            </div>
+
+            <div class="footer-right overlay-reveal">
+              <form class="contact-form" onsubmit="event.preventDefault();">
+                <div class="input-group">
+                  <input type="text" placeholder="Name" required>
+                </div>
+                <div class="input-group">
+                  <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                  <textarea placeholder="Message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Send Message</button>
+              </form>
+            </div>
+
+          </div>
+          <div class="footer-bottom">
+            <p>© 2026 PrintX · Manani Print Manager. All rights reserved.</p>
+          </div>
+        </footer>
+
+      </div><!-- /.lenis-scroll-content -->
+    </div><!-- /.overlay-scroll -->
+  </div><!-- /#sections-overlay -->
+
+
+  <!-- ==========================================
+       GLITCH HERO CANVAS
+  =========================================== -->
+  <div id="textContainer"></div>
+
+
+  <!-- ==========================================
+       NAVIGATION
+  =========================================== -->
+  <nav class="site-nav" id="site-nav">
+    <div class="nav-brand">PrintX<sup>®</sup></div>
+    <div class="nav-links">
+      <a href="#about" class="nav-link">About Us</a>
+      <a href="#what-we-do" class="nav-link">What We Do</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#downloads" class="nav-link">Downloads</a>
+      <a href="#careers" class="nav-link">Careers</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+
+  <!-- ==========================================
+       PAGE SCALE WRAPPER  (main scrollable area)
+       Hero + About section — freely scrollable
+  =========================================== -->
+  <div class="page-scale-wrapper" id="page-scale-wrapper">
+
+    <!-- Hero spacer — reveals glitch canvas below -->
+    <header class="hero-spacer">
+      <div class="scroll-hint" id="scroll-hint">
+        <span>scroll to explore</span>
+        <div class="scroll-line"></div>
+      </div>
+    </header>
+
+    <!-- Main content: About only -->
+    <main class="content-wrapper" id="main-content">
+
+      <!-- ABOUT US -->
+      <section class="section" id="about">
+        <div class="container">
+          <h2 class="section-title fade-up">About Us.</h2>
+
+          <!-- Two-col: text + image -->
+          <div class="about-layout fade-up">
+            <div class="about-text">
+              <p class="lead-text">
+                PrintX is building the future of cyber cafe and print shop management.
+              </p>
+              <p class="body-text">
+                We exist to eliminate the friction of manual log keeping, inaccurate billing, and service management.
+                By connecting directly to the Windows Spooler and automating print tracking, our software gives
+                operators perfect clarity and control over their revenue — so they can focus entirely on their
+                customers.
+              </p>
+            </div>
+            <div class="about-image">
+              <img src="../printXImages/printing.jpg" alt="A printing machine in action at a cyber cafe" />
+            </div>
+          </div>
+
+          <!-- Mission statement -->
+          <blockquote class="mission-statement fade-up">
+            "We believe every print shop operator deserves a tool as reliable as the machines they run."
+          </blockquote>
+
+          <!-- Core values -->
+          <div class="about-values fade-up">
+            <div class="value-item">
+              <span class="value-num">01</span>
+              <h4 class="value-title">Precision</h4>
+              <p class="value-desc">Every bill. Every page. Every rupee — tracked automatically and accurately, without
+                a single manual entry.</p>
+            </div>
+            <div class="value-item">
+              <span class="value-num">02</span>
+              <h4 class="value-title">Simplicity</h4>
+              <p class="value-desc">A UI so clean, operators learn it in minutes. No training required — just install
+                and run.</p>
+            </div>
+            <div class="value-item">
+              <span class="value-num">03</span>
+              <h4 class="value-title">Reliability</h4>
+              <p class="value-desc">Runs silently in the background, even after closing the window. Always on, never
+                missed.</p>
+            </div>
+          </div>
+
+          <!-- Stats strip -->
+          <div class="about-stats fade-up">
+            <div class="stat-item">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Automatic Job Detection</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">0</span>
+              <span class="stat-label">Manual Log Entries Needed</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">Win 7+</span>
+              <span class="stat-label">Windows Compatible</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">LAN</span>
+              <span class="stat-label">Multi-PC Architecture</span>
+            </div>
+          </div>
+
+          <!-- Combined Founder Note and CTA row next to Laptop Image -->
+          <div class="about-cta-layout fade-up">
+
+            <div class="about-cta-content">
+              <!-- Founder's note -->
+              <div class="about-founder">
+                <p class="founder-text">
+                  PrintX was born out of frustration watching cyber cafe operators scribble print counts on paper,
+                  argue over billing, and lose track of revenue day after day. We knew there had to be a better way.
+                  So we built it: a lightweight, powerful tool that connects directly to Windows, detects every job
+                  automatically, and gives operators a crystal-clear picture of their business at a glance.
+                  No subscriptions. No cloud dependency. Just a fast, reliable desktop tool built for the people who
+                  run India's print shops.
+                </p>
+                <span class="founder-sig">— The PrintX Team</span>
+              </div>
+
+              <!-- CTA buttons -->
+              <div class="about-cta-action">
+                <p class="body-text">Ready to see what PrintX can do?</p>
+                <div class="about-cta-buttons">
+                  <a href="#downloads" class="cta-button nav-link">Download PrintX</a>
+                  <a href="#features" class="cta-button outline-btn nav-link">Explore Features</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-hero-image">
+              <img src="../printXImages/laptop.png" alt="PrintX Dashboard Layout" />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div><!-- /.page-scale-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+
+</html>
