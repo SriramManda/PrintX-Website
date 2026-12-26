@@ -405,6 +405,22 @@ function closeOverlay() {
 /* ── Wire up nav links + overlay scroll listener ── */
 function initNavTransitions() {
 
+  // PrintX brand logo → always return to top of main page
+  const navBrand = document.getElementById('nav-brand');
+  if (navBrand) {
+    navBrand.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (overlayIsOpen) {
+        closeOverlay();
+        if (typeof mainLenis !== 'undefined') mainLenis.scrollTo(0, { immediate: true });
+        else window.scrollTo(0, 0);
+      } else {
+        if (typeof mainLenis !== 'undefined') mainLenis.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+
   // Nav link clicks
   document.querySelectorAll('.nav-link').forEach((link) => {
     link.addEventListener('click', (e) => {
