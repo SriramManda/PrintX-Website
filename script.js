@@ -224,19 +224,16 @@ function revealSection(sectionId) {
   if (typeof overlayLenis !== 'undefined') overlayLenis.resize();
 
   // Handle exact scroll position (important for #contact within combo)
-  overlayScroll.style.scrollBehavior = 'auto'; // Prevent visual swipe while under wipe
-  if(sectionId === '#contact') {
+  if (sectionId === '#contact') {
     const contactEl = overlayScroll.querySelector('#contact');
-    if(contactEl) {
-      if(typeof overlayLenis !== 'undefined') overlayLenis.scrollTo(contactEl, {immediate: true});
+    if (contactEl) {
+      if (typeof overlayLenis !== 'undefined') overlayLenis.scrollTo(contactEl, { immediate: true });
       else overlayScroll.scrollTop = contactEl.offsetTop;
     }
   } else {
-    if(typeof overlayLenis !== 'undefined') overlayLenis.scrollTo(0, {immediate: true});
+    if (typeof overlayLenis !== 'undefined') overlayLenis.scrollTo(0, { immediate: true });
     else overlayScroll.scrollTop = 0;
   }
-  // Restore scroll behavior shortly
-  setTimeout(() => overlayScroll.style.scrollBehavior = '', 50);
 
   overlayLastScroll = 0;
 
@@ -339,6 +336,8 @@ function openOverlay(targetId) {
   // 3. Show overlay, reveal target section under the wipe
   tl.call(() => {
     document.body.style.overflow = 'hidden'; // Prevents double scrollbar
+    if (typeof mainLenis !== 'undefined') mainLenis.stop();
+    if (typeof overlayLenis !== 'undefined') overlayLenis.start();
     sectionsOverlay.style.display = 'block';
     gsap.set(sectionsOverlay, { opacity: 1 });
     sectionsOverlay.classList.add('is-open');
@@ -374,6 +373,11 @@ function closeOverlay() {
   // 2. While hidden — close overlay, reset main page + nav
   tl.call(() => {
     document.body.style.overflow = 'auto'; // Restores native scrollbar
+    if (typeof overlayLenis !== 'undefined') overlayLenis.stop();
+    if (typeof mainLenis !== 'undefined') {
+      mainLenis.start();
+      mainLenis.resize();
+    }
     sectionsOverlay.classList.remove('is-open');
     sectionsOverlay.style.display = 'none';
     sectionsOverlay.setAttribute('aria-hidden', 'true');
@@ -412,7 +416,10 @@ function initNavTransitions() {
         if (overlayIsOpen) closeOverlay();
         else {
           const aboutEl = document.querySelector('#about');
-          if (aboutEl) aboutEl.scrollIntoView({ behavior: 'smooth' });
+          if (aboutEl) {
+            if (typeof mainLenis !== 'undefined') mainLenis.scrollTo(aboutEl);
+            else aboutEl.scrollIntoView({ behavior: 'smooth' });
+          }
         }
         return;
       }
@@ -502,23 +509,36 @@ let overlayLenis;
 function initSmoothScroll() {
   if (typeof Lenis === 'undefined') return;
 
-  // Main page friction
+  // Main page smooth scroll (no CSS scroll-behavior fighting Lenis)
   mainLenis = new Lenis({
-    lerp: 0.08, // Adjusted friction
+    lerp: 0.12,
+    wheelMultiplier: 1.0,
     smoothWheel: true,
+    syncTouch: false,
   });
 
-  // Overlay scroll friction
+  // Overlay smooth scroll
   overlayLenis = new Lenis({
     wrapper: overlayScroll,
     content: overlayScroll.firstElementChild,
-    lerp: 0.08, // Adjusted friction
+    lerp: 0.12,
+    wheelMultiplier: 1.0,
     smoothWheel: true,
+    syncTouch: false,
   });
 
+  overlayLenis.stop();
+
+  if (typeof ScrollTrigger !== 'undefined') {
+    mainLenis.on('scroll', ScrollTrigger.update);
+  }
+
   function raf(time) {
-    mainLenis.raf(time);
-    overlayLenis.raf(time);
+    if (overlayIsOpen) {
+      overlayLenis.raf(time);
+    } else {
+      mainLenis.raf(time);
+    }
     requestAnimationFrame(raf);
   }
 
