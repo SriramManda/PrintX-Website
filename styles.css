@@ -672,8 +672,51 @@ body {
   gap: 28px;
 }
 
+/* ==========================================================================
+      QR DROP
+      ========================================================================== */
+.qr-steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 28px;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  border-radius: 16px;
+}
+
+.qr-step-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: #66a3ff;
+  margin-bottom: 10px;
+}
+
+.qr-step h3 {
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.qr-step p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.qr-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+}
+
 @media (max-width: 768px) {
-  .downloads-grid {
+  .downloads-grid,
+  .qr-steps-row {
     grid-template-columns: 1fr;
   }
 }

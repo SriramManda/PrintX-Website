@@ -190,7 +190,7 @@ function initScrollAnimations() {
    ========================================================================== */
 
 // All overlay section IDs
-const OVERLAY_SECTION_IDS = ['#what-we-do', '#features', '#downloads', '#careers', '#contact'];
+const OVERLAY_SECTION_IDS = ['#what-we-do', '#features', '#qr-drop', '#downloads', '#careers', '#contact'];
 
 // Sections shown together on the same scrollable page
 const SECTION_COMBOS = {
