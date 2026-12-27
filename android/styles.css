@@ -23,11 +23,15 @@ html, body {
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  touch-action: pan-y;
 }
 
 .device-frame {
   max-width: 440px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   background: var(--bg);
   display: flex;
@@ -86,8 +90,11 @@ html, body {
 
 .screen {
   flex: 1;
-  padding: 14px 14px 90px;
+  padding: 14px 14px calc(92px + env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
 }
 
 .view {
