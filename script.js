@@ -405,11 +405,31 @@ function closeOverlay() {
 /* ── Wire up nav links + overlay scroll listener ── */
 function initNavTransitions() {
 
+  // Mobile hamburger menu toggle
+  const navToggle = document.getElementById('nav-toggle');
+  const navLinksEl = document.getElementById('nav-links');
+  function closeMobileMenu() {
+    if (navToggle) {
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+    if (navLinksEl) navLinksEl.classList.remove('open');
+  }
+  if (navToggle && navLinksEl) {
+    navToggle.addEventListener('click', () => {
+      const willOpen = !navLinksEl.classList.contains('open');
+      navLinksEl.classList.toggle('open', willOpen);
+      navToggle.classList.toggle('open', willOpen);
+      navToggle.setAttribute('aria-expanded', String(willOpen));
+    });
+  }
+
   // PrintX brand logo → always return to top of main page
   const navBrand = document.getElementById('nav-brand');
   if (navBrand) {
     navBrand.addEventListener('click', (e) => {
       e.preventDefault();
+      closeMobileMenu();
       if (overlayIsOpen) {
         closeOverlay();
         if (typeof mainLenis !== 'undefined') mainLenis.scrollTo(0, { immediate: true });
@@ -425,6 +445,7 @@ function initNavTransitions() {
   document.querySelectorAll('.nav-link').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
+      closeMobileMenu();
       const targetId = link.getAttribute('href');
 
       if (targetId === '#about') {
@@ -457,15 +478,10 @@ function initNavTransitions() {
     if (e.key === 'Escape' && overlayIsOpen) closeOverlay();
   });
 
-  // Overlay scroll → hide nav when scrolling DOWN, show when scrolling UP
+  // Keep navbar always visible and clickable inside overlay sections (fixes PrintX logo on Contact/Careers)
   overlayScroll.addEventListener('scroll', () => {
-    const currentScroll = overlayScroll.scrollTop;
-    if (currentScroll > overlayLastScroll && currentScroll > 80) {
-      hideNav();
-    } else if (currentScroll < overlayLastScroll) {
-      showNav();
-    }
-    overlayLastScroll = currentScroll <= 0 ? 0 : currentScroll;
+    showNav();
+    overlayLastScroll = overlayScroll.scrollTop <= 0 ? 0 : overlayScroll.scrollTop;
   });
 }
 

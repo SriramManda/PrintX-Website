@@ -129,7 +129,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 5%;
-  z-index: 500;          /* above overlay (400) so nav is always clickable */
+  z-index: 900;          /* always above overlay (400) and sections */
   opacity: 0;
   pointer-events: none;
   background: transparent;
@@ -164,6 +164,41 @@ body {
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .nav-brand sup {
@@ -409,15 +444,17 @@ body {
 
 .cta-button {
   display: inline-block;
-  padding: 16px 32px;
+  padding: 15px 32px;
   background: var(--text-dark);
   color: var(--bg-light);
+  border: 2px solid transparent;
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 15px;
+  line-height: 1.2;
   text-decoration: none;
   border-radius: 8px;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.2s, border-color 0.2s;
 }
 
 .cta-button:hover {
@@ -788,6 +825,7 @@ body {
   padding: 16px 24px;
   background: var(--blue-accent);
   color: var(--bg-light);
+  border: 2px solid transparent;
   text-decoration: none;
   font-family: var(--font-sans);
   font-weight: 600;
@@ -1167,6 +1205,40 @@ body {
   .site-nav {
     height: 64px;
     padding: 0 20px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    padding: 8px 20px 18px;
+    z-index: 899;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links .nav-link {
+    padding: 14px 4px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .nav-links .nav-link:last-child {
+    border-bottom: none;
   }
 
   .container {
