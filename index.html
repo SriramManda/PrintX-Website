@@ -6,7 +6,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PrintX — The Ultimate Print Manager</title>
   <meta name="description"
-    content="PrintX is the future of cyber cafe and print shop management. Automatic print detection, accurate billing, and real-time monitoring — all in one tool.">
+    content="PrintX is a Windows desktop print shop and cyber cafe print management system. Automatic print detection, accurate billing, real-time monitoring, and SQLite reporting in one tool.">
+  <meta name="keywords"
+    content="PrintX, print manager, cyber cafe print manager, print shop billing software, Windows spooler monitor, print tracking, open source">
+  <meta name="author" content="Sriram Manda">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://printxwebsite-delta.vercel.app/">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PrintX">
+  <meta property="og:title" content="PrintX — The Ultimate Print Manager">
+  <meta property="og:description"
+    content="Automatic print detection, accurate billing, and real-time monitoring for cyber cafes and print shops. Open source on GitHub.">
+  <meta property="og:url" content="https://printxwebsite-delta.vercel.app/">
+  <meta property="og:image" content="https://printxwebsite-delta.vercel.app/favicon.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PrintX — The Ultimate Print Manager">
+  <meta name="twitter:description"
+    content="Automatic print detection, accurate billing, and real-time monitoring for cyber cafes and print shops.">
+  <meta name="twitter:image" content="https://printxwebsite-delta.vercel.app/favicon.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PrintX",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows 10, Windows 11, Windows 7 SP1",
+      "url": "https://printxwebsite-delta.vercel.app/",
+      "downloadUrl": "https://printxwebsite-delta.vercel.app/downloads/PrintX-Windows.zip",
+      "description": "Windows desktop print shop and cyber cafe management system built with C#, .NET Framework 4.8, Windows Service, WinForms, and SQLite.",
+      "author": {
+        "@type": "Person",
+        "name": "Sriram Manda",
+        "url": "https://github.com/SriramManda"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
 
   <!-- Fonts -->
   <link
@@ -189,10 +234,13 @@
                   <span>Windows 10 / 11</span>
                 </div>
                 <div class="download-content">
-                  <h3>Latest Stable Release</h3>
-                  <p>The recommended version for modern systems. Includes full architectural support and the latest
-                    optimizations.</p>
-                  <a href="#" class="cta-button primary-btn">Download PrintX.exe</a>
+                  <h3>Latest Stable Bundle</h3>
+                  <p>Built with C#, .NET Framework 4.8, Windows Service, WinForms, and SQLite. Includes PrintXAdmin.exe,
+                    PrintXService.exe, and all required DLLs.</p>
+                  <a href="downloads/PrintX-Windows.zip" download="PrintX-Windows.zip"
+                    class="cta-button primary-btn">Download for Windows (.zip)</a>
+                  <a href="https://github.com/SriramManda/PrintX" target="_blank" rel="noopener noreferrer"
+                    class="download-sublink">View source on GitHub →</a>
                 </div>
               </div>
 
@@ -202,13 +250,35 @@
                     <path
                       d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
                   </svg>
-                  <span>Windows 7</span>
+                  <span>Windows 7 SP1</span>
                 </div>
                 <div class="download-content">
-                  <h3>Legacy Support Release</h3>
-                  <p>Specially compiled for Windows 7 using Python 3.8. Maintained to ensure compatibility with older
-                    cyber cafe setups.</p>
-                  <a href="#" class="cta-button outline-btn">Download PrintX_Win7.exe</a>
+                  <h3>Legacy Support Bundle</h3>
+                  <p>Same .NET Framework 4.8 bundle with zero Python runtime needed on shop machines. Requires the
+                    Windows 7 SP1 prerequisite updates included in the zip.</p>
+                  <a href="downloads/PrintX-Windows.zip" download="PrintX-Windows.zip"
+                    class="cta-button outline-btn">Download for Win 7 (.zip)</a>
+                  <a href="https://github.com/SriramManda/PrintX/blob/main/installer/WINDOWS7-PREREQS.txt"
+                    target="_blank" rel="noopener noreferrer" class="download-sublink">Read Win 7 prerequisites →</a>
+                </div>
+              </div>
+
+              <div class="download-card overlay-reveal">
+                <div class="download-os">
+                  <svg fill="currentColor" viewBox="0 0 24 24" width="32" height="32">
+                    <path
+                      d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.69-.83 1.15-1.99 1.02-3.15-.99.04-2.19.66-2.9 1.49-.63.73-1.19 1.91-1.04 3.04 1.1.09 2.23-.56 2.92-1.38z" />
+                  </svg>
+                  <span>macOS</span>
+                </div>
+                <div class="download-content">
+                  <h3>Coming Soon</h3>
+                  <p>PrintX currently relies on Windows Spooler and .NET Framework 4.8. A native macOS build is not
+                    released yet — request early access to be notified on launch.</p>
+                  <a href="mailto:printxmb@gmail.com?subject=PrintX%20for%20macOS%20Early%20Access"
+                    class="cta-button outline-btn">Request macOS Access</a>
+                  <a href="https://github.com/SriramManda/PrintX" target="_blank" rel="noopener noreferrer"
+                    class="download-sublink">Track updates on GitHub →</a>
                 </div>
               </div>
 
