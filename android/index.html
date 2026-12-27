@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0066FF">
+  <title>PrintX Android Prototype</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="device-frame">
+    <!-- Top Android App Bar -->
+    <header class="app-bar">
+      <div class="brand">
+        <img src="icon.png" alt="PrintX" class="brand-icon">
+        <div>
+          <h1 id="shop-title">PrintX</h1>
+          <span class="subtitle">Android Prototype · Free PWA</span>
+        </div>
+      </div>
+      <span class="status-pill" id="currency-badge">INR ₹</span>
+    </header>
+
+    <!-- Scrollable Screen Content -->
+    <main class="screen" id="screen">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card primary">
+            <span class="kpi-label">TODAY'S REVENUE</span>
+            <strong class="kpi-value" id="kpi-today-total">₹0.00</strong>
+            <span class="kpi-sub">Prints + Services</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">PRINT JOBS TODAY</span>
+            <strong class="kpi-value" id="kpi-today-jobs">0</strong>
+            <span class="kpi-sub" id="kpi-today-pages">0 pages</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">PRINT REVENUE</span>
+            <strong class="kpi-value" id="kpi-print-rev">₹0.00</strong>
+            <span class="kpi-sub">Today</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">SERVICE REVENUE</span>
+            <strong class="kpi-value" id="kpi-service-rev">₹0.00</strong>
+            <span class="kpi-sub" id="kpi-service-count">0 sales</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Quick Actions</h2>
+          </div>
+          <div class="quick-actions">
+            <button class="chip-btn primary" data-go="printlog">+ Add Print Job</button>
+            <button class="chip-btn" data-go="services">+ Record Service</button>
+            <button class="chip-btn" id="btn-demo-job">Simulate Job</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent Activity</h2>
+            <span class="muted" id="recent-count">0 items</span>
+          </div>
+          <div id="recent-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- PRINT LOG -->
+      <section class="view" id="view-printlog">
+        <div class="card">
+          <div class="card-header">
+            <h2>Log Print Job</h2>
+          </div>
+          <form id="print-form" class="form-stack">
+            <input type="text" id="job-doc" placeholder="Document name (e.g. Resume.pdf)" required>
+            <input type="text" id="job-printer" placeholder="Printer (e.g. HP LaserJet)">
+            <div class="form-row">
+              <div class="field-group">
+                <label for="job-pages">Pages</label>
+                <input type="number" id="job-pages" min="1" value="1" required>
+              </div>
+              <div class="field-group">
+                <label>Mode</label>
+                <div class="segmented" role="group">
+                  <button type="button" class="seg-btn active" data-mode="BW">B&amp;W</button>
+                  <button type="button" class="seg-btn" data-mode="COLOR">Color</button>
+                </div>
+              </div>
+            </div>
+            <div class="cost-preview">
+              <span>Estimated Cost</span>
+              <strong id="cost-preview">₹2.00</strong>
+            </div>
+            <button type="submit" class="btn-primary">Add Print Job</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Print Jobs</h2>
+            <span class="muted" id="jobs-count">0</span>
+          </div>
+          <div id="jobs-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="view" id="view-services">
+        <div class="card">
+          <div class="card-header">
+            <h2>Quick Services</h2>
+          </div>
+          <div id="service-chips" class="service-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Add Custom Service</h2>
+          </div>
+          <form id="custom-service-form" class="form-row-inline">
+            <input type="text" id="custom-svc-name" placeholder="Service name" required>
+            <input type="number" id="custom-svc-price" min="0" step="0.5" placeholder="Price" required>
+            <button type="submit" class="btn-primary small">Add</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Service Sales</h2>
+            <span class="muted" id="services-count">0</span>
+          </div>
+          <div id="services-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="view" id="view-reports">
+        <div class="kpi-grid">
+          <div class="kpi-card primary">
+            <span class="kpi-label">ALL-TIME TOTAL</span>
+            <strong class="kpi-value" id="rep-total">₹0.00</strong>
+            <span class="kpi-sub">Combined revenue</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">B&amp;W PAGES</span>
+            <strong class="kpi-value" id="rep-bw-pages">0</strong>
+            <span class="kpi-sub" id="rep-bw-rate">@ ₹2.00 / pg</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">COLOR PAGES</span>
+            <strong class="kpi-value" id="rep-color-pages">0</strong>
+            <span class="kpi-sub" id="rep-color-rate">@ ₹10.00 / pg</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">SERVICE SALES</span>
+            <strong class="kpi-value" id="rep-services-rev">₹0.00</strong>
+            <span class="kpi-sub" id="rep-services-total">0 entries</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Export &amp; Data</h2>
+          </div>
+          <p class="hint">All data is stored locally in this browser on your device — free, offline-capable, and private.</p>
+          <div class="form-row">
+            <button class="btn-primary" id="btn-export-csv">Export CSV</button>
+            <button class="btn-danger" id="btn-clear-data">Reset Data</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="card">
+          <div class="card-header">
+            <h2>Shop &amp; Billing Rates</h2>
+          </div>
+          <form id="settings-form" class="form-stack">
+            <div class="field-group">
+              <label for="set-shop">Shop Name</label>
+              <input type="text" id="set-shop" value="PrintX" required>
+            </div>
+            <div class="form-row">
+              <div class="field-group">
+                <label for="set-bw">B&amp;W Price / Page</label>
+                <input type="number" id="set-bw" min="0" step="0.5" value="2" required>
+              </div>
+              <div class="field-group">
+                <label for="set-color">Color Price / Page</label>
+                <input type="number" id="set-color" min="0" step="0.5" value="10" required>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="set-currency">Currency</label>
+              <select id="set-currency">
+                <option value="INR">INR (₹)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">Save Settings</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Prototype Note</h2>
+          </div>
+          <p class="hint">
+            Free Android Web / PWA prototype mirroring <strong>PrintXCore</strong> billing defaults
+            (B&amp;W ₹2.00, Color ₹10.00, 6 default shop services). Direct Wi-Fi/IPP printer auto-detection requires a
+            native Android foreground service when wrapping into an APK.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Material 3 Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-item active" data-tab="dashboard">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="printlog">
+        <span class="nav-icon">▤</span>
+        <span>Prints</span>
+      </button>
+      <button class="nav-item" data-tab="services">
+        <span class="nav-icon">⊞</span>
+        <span>Services</span>
+      </button>
+      <button class="nav-item" data-tab="reports">
+        <span class="nav-icon">◫</span>
+        <span>Reports</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
