@@ -93,6 +93,30 @@
                 </div>
               </div>
             </div>
+            <div class="form-row">
+              <div class="field-group">
+                <label for="job-paper">Paper</label>
+                <select id="job-paper">
+                  <option value="A4">A4</option>
+                  <option value="A3">A3</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="job-sides">Sides</label>
+                <select id="job-sides">
+                  <option value="ONE_SIDED">One-sided</option>
+                  <option value="TWO_SIDED">Two-sided</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="job-binding">Finishing</label>
+              <select id="job-binding">
+                <option value="NONE">None</option>
+                <option value="STAPLE">Staple</option>
+                <option value="SPIRAL">Spiral Binding</option>
+              </select>
+            </div>
             <div class="cost-preview">
               <span>Estimated Cost</span>
               <strong id="cost-preview">₹2.00</strong>
@@ -190,11 +214,31 @@
             <div class="form-row">
               <div class="field-group">
                 <label for="set-bw">B&amp;W Price / Page</label>
-                <input type="number" id="set-bw" min="0" step="0.5" value="2" required>
+                <input type="number" id="set-bw" min="0" step="0.25" value="2" required>
               </div>
               <div class="field-group">
                 <label for="set-color">Color Price / Page</label>
                 <input type="number" id="set-color" min="0" step="0.5" value="10" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field-group">
+                <label for="set-duplex">Duplex Discount (%)</label>
+                <input type="number" id="set-duplex" min="0" max="90" step="1" value="10" required>
+              </div>
+              <div class="field-group">
+                <label for="set-a3">A3 Multiplier (×)</label>
+                <input type="number" id="set-a3" min="1" max="10" step="0.5" value="2" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field-group">
+                <label for="set-staple">Staple Fee</label>
+                <input type="number" id="set-staple" min="0" step="0.5" value="5" required>
+              </div>
+              <div class="field-group">
+                <label for="set-spiral">Spiral Binding Fee</label>
+                <input type="number" id="set-spiral" min="0" step="1" value="40" required>
               </div>
             </div>
             <div class="field-group">

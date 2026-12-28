@@ -8,6 +8,10 @@
       shopName: "PrintX",
       bwPrice: 2.0,
       colorPrice: 10.0,
+      duplexDiscount: 10,
+      a3Multiplier: 2.0,
+      stapleFee: 5.0,
+      spiralFee: 40.0,
       currency: "INR"
     },
     catalog: [
@@ -93,10 +97,24 @@
     document.getElementById("screen").scrollTop = 0;
   }
 
+  function calcJobTotal(pages, mode, paper, sides, binding) {
+    let rate = mode === "COLOR" ? state.settings.colorPrice : state.settings.bwPrice;
+    if (paper === "A3") rate *= Math.max(1, Number(state.settings.a3Multiplier ?? 2));
+    let total = pages * rate;
+    if (sides === "TWO_SIDED" && pages >= 2) {
+      total *= (1 - Math.max(0, Math.min(90, Number(state.settings.duplexDiscount ?? 10))) / 100);
+    }
+    if (binding === "STAPLE") total += Math.max(0, Number(state.settings.stapleFee ?? 5));
+    if (binding === "SPIRAL") total += Math.max(0, Number(state.settings.spiralFee ?? 40));
+    return Number(total.toFixed(2));
+  }
+
   function updateCostPreview() {
     const pages = Math.max(1, parseInt(document.getElementById("job-pages").value, 10) || 1);
-    const rate = selectedMode === "COLOR" ? state.settings.colorPrice : state.settings.bwPrice;
-    document.getElementById("cost-preview").textContent = money(pages * rate);
+    const paper = document.getElementById("job-paper").value;
+    const sides = document.getElementById("job-sides").value;
+    const binding = document.getElementById("job-binding").value;
+    document.getElementById("cost-preview").textContent = money(calcJobTotal(pages, selectedMode, paper, sides, binding));
   }
 
   function render() {
@@ -196,7 +214,19 @@
     document.getElementById("set-shop").value = state.settings.shopName;
     document.getElementById("set-bw").value = state.settings.bwPrice;
     document.getElementById("set-color").value = state.settings.colorPrice;
+    document.getElementById("set-duplex").value = state.settings.duplexDiscount ?? 10;
+    document.getElementById("set-a3").value = state.settings.a3Multiplier ?? 2;
+    document.getElementById("set-staple").value = state.settings.stapleFee ?? 5;
+    document.getElementById("set-spiral").value = state.settings.spiralFee ?? 40;
     document.getElementById("set-currency").value = state.settings.currency;
+
+    // Update dynamic dropdown labels on Log Print Job form
+    const a3Opt = document.querySelector('#job-paper option[value="A3"]');
+    if (a3Opt) a3Opt.textContent = `A3 (${state.settings.a3Multiplier ?? 2}×)`;
+    const stOpt = document.querySelector('#job-binding option[value="STAPLE"]');
+    if (stOpt) stOpt.textContent = `Staple (+${money(state.settings.stapleFee ?? 5)})`;
+    const spOpt = document.querySelector('#job-binding option[value="SPIRAL"]');
+    if (spOpt) spOpt.textContent = `Spiral Binding (+${money(state.settings.spiralFee ?? 40)})`;
 
     updateCostPreview();
   }
@@ -223,13 +253,19 @@
     });
   });
 
-  document.getElementById("job-pages").addEventListener("input", updateCostPreview);
+  ["job-pages", "job-paper", "job-sides", "job-binding"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateCostPreview);
+    document.getElementById(id).addEventListener("change", updateCostPreview);
+  });
 
   document.getElementById("print-form").addEventListener("submit", e => {
     e.preventDefault();
     const doc = document.getElementById("job-doc").value.trim();
     const printer = document.getElementById("job-printer").value.trim() || "Default Printer";
     const pages = Math.max(1, parseInt(document.getElementById("job-pages").value, 10) || 1);
+    const paper = document.getElementById("job-paper").value;
+    const sides = document.getElementById("job-sides").value;
+    const binding = document.getElementById("job-binding").value;
     const rate = selectedMode === "COLOR" ? state.settings.colorPrice : state.settings.bwPrice;
     state.jobs.unshift({
       id: Date.now(),
@@ -237,13 +273,19 @@
       printer,
       pages,
       mode: selectedMode,
+      paper,
+      sides,
+      binding,
       rate,
-      total: Number((pages * rate).toFixed(2)),
+      total: calcJobTotal(pages, selectedMode, paper, sides, binding),
       ts: nowLabel()
     });
     saveState();
     document.getElementById("job-doc").value = "";
     document.getElementById("job-pages").value = "1";
+    document.getElementById("job-paper").value = "A4";
+    document.getElementById("job-sides").value = "ONE_SIDED";
+    document.getElementById("job-binding").value = "NONE";
     render();
     showToast("Print job added");
   });
@@ -279,7 +321,7 @@
       if (job) {
         job.mode = job.mode === "COLOR" ? "BW" : "COLOR";
         job.rate = job.mode === "COLOR" ? state.settings.colorPrice : state.settings.bwPrice;
-        job.total = Number((job.pages * job.rate).toFixed(2));
+        job.total = calcJobTotal(job.pages, job.mode, job.paper || "A4", job.sides || "ONE_SIDED", job.binding || "NONE");
         saveState();
         render();
       }
@@ -336,6 +378,10 @@
       shopName: document.getElementById("set-shop").value.trim() || "PrintX",
       bwPrice: Math.max(0, parseFloat(document.getElementById("set-bw").value) || 0),
       colorPrice: Math.max(0, parseFloat(document.getElementById("set-color").value) || 0),
+      duplexDiscount: Math.max(0, Math.min(90, parseFloat(document.getElementById("set-duplex").value) || 0)),
+      a3Multiplier: Math.max(1, Math.min(10, parseFloat(document.getElementById("set-a3").value) || 2)),
+      stapleFee: Math.max(0, parseFloat(document.getElementById("set-staple").value) || 0),
+      spiralFee: Math.max(0, parseFloat(document.getElementById("set-spiral").value) || 0),
       currency: document.getElementById("set-currency").value
     };
     saveState();
