@@ -588,6 +588,25 @@ function initCareersPositions() {
       }
     });
   });
+
+  const copyCvBtn = document.getElementById('copy-cv-email-btn');
+  if (copyCvBtn) {
+    copyCvBtn.addEventListener('click', async () => {
+      const email = 'printxmb@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const tmp = document.createElement('input');
+        tmp.value = email;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+      }
+      copyCvBtn.textContent = 'Copied!';
+      setTimeout(() => { copyCvBtn.textContent = 'Copy Email'; }, 2000);
+    });
+  }
 }
 
 /* ==========================================================================
