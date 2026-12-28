@@ -518,9 +518,83 @@ function exitPreloader() {
 }
 
 /* ==========================================================================
+   CAREERS — EXPANDABLE OPEN POSITIONS & ONE-CLICK APPLY PREFILL
+   ========================================================================== */
+function initCareersPositions() {
+  const toggleBtn = document.getElementById('toggle-positions-btn');
+  const panel = document.getElementById('open-positions');
+  if (!toggleBtn || !panel) return;
+
+  const refreshScroll = () => {
+    if (typeof overlayLenis !== 'undefined' && overlayIsOpen) {
+      overlayLenis.resize();
+    }
+    if (typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.refresh();
+    }
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    const isOpen = !panel.hidden;
+    if (isOpen) {
+      panel.classList.remove('is-open');
+      panel.setAttribute('aria-hidden', 'true');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.textContent = 'View Open Positions';
+      setTimeout(() => {
+        if (!panel.classList.contains('is-open')) {
+          panel.hidden = true;
+          refreshScroll();
+        }
+      }, 320);
+    } else {
+      panel.hidden = false;
+      panel.setAttribute('aria-hidden', 'false');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      toggleBtn.textContent = 'Hide Open Positions';
+      requestAnimationFrame(() => {
+        panel.classList.add('is-open');
+        refreshScroll();
+        if (typeof overlayLenis !== 'undefined' && overlayIsOpen) {
+          overlayLenis.scrollTo(panel, { offset: -90, duration: 0.7 });
+        } else {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+  });
+
+  panel.querySelectorAll('.role-apply-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const role = btn.getAttribute('data-role') || 'Open Position';
+      const contactSection = document.getElementById('contact');
+      const form = document.querySelector('.contact-form');
+      if (form) {
+        const msgInput = form.querySelector('textarea');
+        const nameInput = form.querySelector('input[type="text"]');
+        if (msgInput) {
+          msgInput.value = `Hi PrintX team,\n\nI would like to apply for the ${role} position.\n\nPortfolio / GitHub / Experience: `;
+        }
+        setTimeout(() => {
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        }, 650);
+      }
+      if (contactSection) {
+        if (typeof overlayLenis !== 'undefined' && overlayIsOpen) {
+          overlayLenis.scrollTo(contactSection, { offset: -60, duration: 0.85 });
+        } else {
+          contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+}
+
+/* ==========================================================================
    PRELOADER COUNTER  (0 → 100, then triggers exit)
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
+  initCareersPositions();
   let count = 0;
   const loader = setInterval(() => {
     count++;
